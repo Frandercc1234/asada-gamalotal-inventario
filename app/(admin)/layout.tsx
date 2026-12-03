@@ -19,13 +19,15 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface md:flex-row">
+    <div className="min-h-dvh bg-surface md:flex">
       <Suspense fallback={null}>
         <AvisoUrl />
       </Suspense>
       <Sidebar nombre={perfil.nombre} rol={perfil.rol} />
-      <div className="flex-1">
-        <main className="mx-auto max-w-6xl p-4 sm:p-8">{children}</main>
+      <div className="min-w-0 flex-1">
+        <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+          {children}
+        </main>
       </div>
     </div>
   );

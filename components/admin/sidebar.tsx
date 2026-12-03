@@ -17,6 +17,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { logout } from "@/app/login/actions";
+import { LogoSello } from "@/components/ui/logo-sello";
 import { cn } from "@/lib/utils";
 import type { RolUsuario } from "@/types/database.types";
 
@@ -65,20 +66,16 @@ export function Sidebar({
             href={item.href}
             onClick={() => setAbierto(false)}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 max-md:py-3 text-sm font-medium transition-colors",
+              "flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium max-md:min-h-11",
               activo
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary hover:bg-surface hover:text-text-primary",
+                ? "bg-white text-primary-hover ring-1 ring-border"
+                : "text-text-muted hover:bg-white/70 hover:text-text-primary",
             )}
+            aria-current={activo ? "page" : undefined}
           >
-            <span
-              className={cn(
-                "h-5 w-0.5 rounded-full",
-                activo ? "bg-primary" : "bg-transparent",
-              )}
-              aria-hidden="true"
+            <Icon
+              className={cn("h-4 w-4 shrink-0", activo && "text-primary")}
             />
-            <Icon className="h-4 w-4 shrink-0" />
             {item.label}
           </Link>
         );
@@ -89,25 +86,25 @@ export function Sidebar({
   const usuario = (
     <div className="border-t border-border p-3">
       <div className="flex items-center gap-3 rounded-lg px-1 py-1.5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-primary-hover ring-1 ring-border">
           {iniciales(nombre)}
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-text-primary">
             {nombre}
           </p>
-          <p className="text-xs capitalize text-text-secondary">{rol}</p>
+          <p className="text-xs capitalize text-text-muted">{rol}</p>
         </div>
       </div>
       <Link
         href="/nueva-clave"
-        className="mt-2 flex items-center gap-2 rounded-lg px-3 py-2 max-md:py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+        className="mt-2 flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-text-muted hover:bg-white/70 hover:text-text-primary max-md:min-h-11"
       >
         <KeyRound className="h-4 w-4" />
         Cambiar contraseña
       </Link>
       <form action={logout}>
-        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 max-md:py-3 text-left text-sm font-medium text-danger transition-colors hover:bg-danger-bg">
+        <button className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm font-medium text-danger hover:bg-danger-bg max-md:min-h-11">
           <LogOut className="h-4 w-4" />
           Cerrar sesión
         </button>
@@ -117,25 +114,29 @@ export function Sidebar({
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-border bg-white px-4 py-3 md:hidden">
-        <span className="font-semibold tracking-tight text-text-primary">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white px-4 md:hidden">
+        <span className="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary">
+          <LogoSello tamano="xs" />
           ASADA Gamalotal
         </span>
         <button
           onClick={() => setAbierto(true)}
-          className="rounded-lg p-3 text-text-secondary transition-colors hover:bg-surface"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-muted hover:bg-mist"
           aria-label="Abrir menú"
         >
           <Menu className="h-5 w-5" />
         </button>
       </div>
 
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-white md:flex">
-        <div className="px-5 py-5">
-          <p className="font-semibold tracking-tight text-text-primary">
-            ASADA Gamalotal
-          </p>
-          <p className="text-xs text-text-secondary">Inventario</p>
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-mist md:sticky md:top-0 md:flex md:h-dvh">
+        <div className="flex items-center gap-3 px-4 py-5">
+          <LogoSello tamano="sm" />
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-text-primary">
+              ASADA Gamalotal
+            </p>
+            <p className="text-xs text-text-muted">Inventario</p>
+          </div>
         </div>
         {nav}
         {usuario}
@@ -144,20 +145,23 @@ export function Sidebar({
       {abierto && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="absolute inset-0 animate-overlay-in bg-slate-900/40"
+            className="absolute inset-0 animate-overlay-in bg-text-primary/40"
             onClick={() => setAbierto(false)}
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] animate-slide-in-left flex-col bg-white shadow-lg">
-            <div className="flex items-center justify-between px-5 py-5">
-              <div>
-                <p className="font-semibold tracking-tight text-text-primary">
-                  ASADA Gamalotal
-                </p>
-                <p className="text-xs text-text-secondary">Inventario</p>
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] animate-slide-in-left flex-col bg-mist ring-1 ring-border">
+            <div className="flex items-center justify-between gap-3 px-4 py-4">
+              <div className="flex items-center gap-3">
+                <LogoSello tamano="sm" />
+                <div>
+                  <p className="text-sm font-semibold tracking-tight text-text-primary">
+                    ASADA Gamalotal
+                  </p>
+                  <p className="text-xs text-text-muted">Inventario</p>
+                </div>
               </div>
               <button
                 onClick={() => setAbierto(false)}
-                className="rounded-lg p-3 text-text-secondary hover:bg-surface"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-muted hover:bg-white/70"
                 aria-label="Cerrar menú"
               >
                 <X className="h-5 w-5" />

@@ -18,7 +18,7 @@ export function TableHead({
   return (
     <thead
       className={cn(
-        "sticky top-0 z-10 border-b border-border bg-surface text-left text-text-secondary max-lg:hidden",
+        "sticky top-0 z-10 border-b border-border bg-surface text-left text-xs font-medium text-text-muted max-lg:hidden",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "transition-colors hover:bg-surface/60 max-lg:block max-lg:space-y-2 max-lg:p-4",
+        "hover:bg-surface max-lg:block max-lg:space-y-1 max-lg:px-4 max-lg:py-3",
         className,
       )}
       {...props}
@@ -53,8 +53,21 @@ export function TableRow({
   );
 }
 
-export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th className={cn("px-4 py-3 font-medium", className)} {...props} />;
+export function Th({
+  className,
+  numeric,
+  ...props
+}: ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
+  return (
+    <th
+      className={cn(
+        "whitespace-nowrap px-4 py-2.5 font-medium",
+        numeric && "text-right",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export function Td({
@@ -70,8 +83,8 @@ export function Td({
     <td
       data-label={label}
       className={cn(
-        "px-4 py-3 max-lg:block max-lg:p-0 max-lg:[overflow-wrap:anywhere]",
-        numeric && "tabular-nums",
+        "px-4 py-3 align-middle max-lg:block max-lg:p-0 max-lg:[overflow-wrap:anywhere]",
+        numeric && "tabular-nums lg:text-right",
         label &&
           "max-lg:flex max-lg:items-center max-lg:justify-between max-lg:gap-4 max-lg:text-right max-lg:before:shrink-0 max-lg:before:text-left max-lg:before:text-text-secondary max-lg:before:content-[attr(data-label)]",
         className,

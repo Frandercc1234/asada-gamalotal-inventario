@@ -181,7 +181,7 @@ export function ProductosClient({
                 <Th>Nombre</Th>
                 <Th>Categoría</Th>
                 <Th>Stock</Th>
-                <Th>Precio</Th>
+                <Th numeric>Precio</Th>
                 <Th>Estado</Th>
                 {esAdmin && <Th />}
               </tr>
@@ -197,7 +197,7 @@ export function ProductosClient({
                       {p.categorias?.nombre ?? "—"}
                     </Td>
                     <Td label="Stock">
-                      <Badge tone={bajo ? "red" : "green"}>
+                      <Badge tone={p.stock_actual === 0 ? "red" : bajo ? "amber" : "green"}>
                         {p.stock_actual} {p.unidad}
                       </Badge>
                     </Td>

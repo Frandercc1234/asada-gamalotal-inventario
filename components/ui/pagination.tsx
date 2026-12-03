@@ -56,7 +56,7 @@ export function Paginacion({
   return (
     <nav
       aria-label="Paginación"
-      className="flex items-center justify-between gap-3 border-t border-border px-4 py-3"
+      className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5"
     >
       <p className="text-sm tabular-nums text-text-secondary">
         {desde}–{hasta} de {total}

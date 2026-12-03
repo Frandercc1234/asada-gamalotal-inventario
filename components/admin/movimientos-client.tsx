@@ -188,8 +188,8 @@ export function MovimientosClient({
                 <Th>Fecha</Th>
                 <Th>Producto</Th>
                 <Th>Tipo</Th>
-                <Th>Cantidad</Th>
-                <Th>Stock resultante</Th>
+                <Th numeric>Cantidad</Th>
+                <Th numeric>Stock resultante</Th>
                 <Th>Usuario</Th>
                 <Th>Motivo</Th>
                 {esAdmin && <Th />}
@@ -201,10 +201,10 @@ export function MovimientosClient({
                   <Td className="whitespace-nowrap text-text-secondary">
                     {formatFecha(m.created_at)}
                   </Td>
-                  <Td className="max-lg:font-medium">{m.productos?.nombre ?? "—"}</Td>
+                  <Td className="max-lg:font-medium lg:min-w-44">{m.productos?.nombre ?? "—"}</Td>
                   <Td label="Tipo">
                     <span className="inline-flex flex-wrap gap-1">
-                      <Badge tone={m.tipo === "entrada" ? "green" : "amber"}>
+                      <Badge className="capitalize" tone={m.tipo === "entrada" ? "green" : "amber"}>
                         {m.tipo}
                       </Badge>
                       {m.anula_a && <Badge tone="gray">anulación</Badge>}

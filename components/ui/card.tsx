@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-white p-6 shadow-sm",
+        "rounded-xl border border-border bg-white p-5 sm:p-6",
         className,
       )}
       {...props}
@@ -19,11 +19,11 @@ export function Card({
 type BadgeTone = "gray" | "green" | "red" | "amber" | "sky";
 
 const tonos: Record<BadgeTone, string> = {
-  gray: "bg-surface text-text-secondary",
-  green: "bg-success-bg text-success",
-  red: "bg-danger-bg text-danger",
-  amber: "bg-warning-bg text-warning",
-  sky: "bg-primary/10 text-primary",
+  gray: "bg-surface text-text-muted ring-border",
+  green: "bg-success-bg text-success ring-success/20",
+  red: "bg-danger-bg text-danger ring-danger/20",
+  amber: "bg-warning-bg text-warning-ink ring-warning/25",
+  sky: "bg-primary/10 text-primary-hover ring-primary/20",
 };
 
 export function Badge({
@@ -34,7 +34,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium leading-5 ring-1 ring-inset",
         tonos[tone],
         className,
       )}

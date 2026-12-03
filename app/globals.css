@@ -15,6 +15,29 @@
   --color-warning-bg: oklch(96.5% 0.04 70);
   --color-danger: oklch(51% 0.19 25);
   --color-danger-bg: oklch(96% 0.03 25);
+
+  /* Derivados del azul agua y neutros fríos (solo para texto y superficies) */
+  --color-primary-deep: oklch(45% 0.12 240);
+  --color-mist: oklch(96.5% 0.012 237);
+  --color-mist-strong: oklch(93% 0.025 237);
+  --color-water-deep: oklch(30% 0.07 240);
+  --color-text-muted: oklch(46% 0.02 250);
+  --color-warning-ink: oklch(48% 0.15 70);
+  --color-border-strong: oklch(84% 0.012 250);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 body {

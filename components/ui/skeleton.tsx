@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-md bg-border/60", className)} />;
+  return <div className={cn("animate-pulse rounded-md bg-mist-strong motion-reduce:animate-none", className)} />;
 }
 
 export function SkeletonTable({

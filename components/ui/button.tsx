@@ -6,25 +6,24 @@ type Size = "sm" | "md" | "lg";
 
 const variantes: Record<Variant, string> = {
   primary:
-    "bg-primary text-white shadow-sm hover:bg-primary-hover hover:shadow-md active:bg-primary-hover disabled:bg-primary/40 disabled:shadow-none",
+    "bg-primary-hover text-white hover:bg-primary-deep disabled:bg-primary-hover/40",
   secondary:
-    "border border-border bg-white text-text-primary shadow-sm hover:bg-surface hover:shadow-md active:bg-surface disabled:opacity-50 disabled:shadow-none",
-  danger:
-    "bg-danger text-white shadow-sm hover:bg-danger/90 hover:shadow-md disabled:bg-danger/40 disabled:shadow-none",
+    "border border-border-strong bg-white text-text-primary hover:bg-mist disabled:opacity-50",
+  danger: "bg-danger text-white hover:bg-danger/90 disabled:bg-danger/40",
   ghost:
-    "text-text-secondary hover:bg-surface hover:text-text-primary disabled:opacity-50",
+    "text-text-muted hover:bg-mist hover:text-text-primary disabled:opacity-50",
 };
 
 const tamanos: Record<Size, string> = {
   sm: "h-9 max-md:h-11 px-3 text-sm gap-1.5",
   md: "h-10 max-md:h-11 px-4 text-sm gap-2",
-  lg: "h-11 px-6 text-base gap-2",
+  lg: "h-12 px-6 text-base gap-2",
 };
 
 // Reutilizable para estilar <a>/<Link> como botón.
 export function buttonClasses(variant: Variant = "primary", size: Size = "md") {
   return cn(
-    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed",
+    "inline-flex select-none items-center justify-center rounded-lg font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100",
     variantes[variant],
     tamanos[size],
   );

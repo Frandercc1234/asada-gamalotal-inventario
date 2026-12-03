@@ -320,21 +320,26 @@ export function ProductosClient({
         </div>
 
         {editandoId && (
-          <p className="mt-3 text-xs text-text-secondary">
+          <p className="mt-3 text-xs text-text-muted">
             El stock actual se ajusta solo desde Movimientos.
           </p>
         )}
-        {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+        {error && (
+          <p role="alert" className="mt-3 text-sm text-danger">
+            {error}
+          </p>
+        )}
 
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
+            className="max-sm:w-full"
             onClick={() => setModalAbierto(false)}
             disabled={pending}
           >
             Cancelar
           </Button>
-          <Button onClick={guardar} disabled={pending}>
+          <Button className="max-sm:w-full" onClick={guardar} disabled={pending}>
             {pending ? "Guardando..." : "Guardar"}
           </Button>
         </div>

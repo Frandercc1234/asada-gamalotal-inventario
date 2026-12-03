@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, type MouseEvent, type ReactNode } from "react";
 import { X } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export function Modal({
@@ -18,6 +17,8 @@ export function Modal({
   children: ReactNode;
   className?: string;
 }) {
+  const tituloId = useId();
+
   useEffect(() => {
     if (!open) return;
     const original = document.body.style.overflow;
@@ -38,29 +39,39 @@ export function Modal({
     e.stopPropagation();
   }
 
+  // En móvil es una hoja que sube desde abajo; en desktop, un diálogo centrado.
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 animate-overlay-in"
+      className="fixed inset-0 z-50 flex animate-overlay-in items-end justify-center bg-text-primary/40 sm:items-center sm:p-4"
       onClick={onClose}
     >
-      <Card
-        className={cn("max-h-[calc(100dvh-2rem)] w-full max-w-lg animate-modal-in overflow-y-auto", className)}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={tituloId}
+        className={cn(
+          "flex max-h-[92dvh] w-full max-w-lg animate-modal-in flex-col overflow-hidden rounded-t-2xl bg-white ring-1 ring-border max-sm:origin-bottom sm:rounded-xl",
+          className,
+        )}
         onClick={detenerPropagacion}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold tracking-tight text-text-primary">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+          <h2
+            id={tituloId}
+            className="text-base font-semibold text-text-primary"
+          >
             {title}
           </h2>
           <button
             onClick={onClose}
             aria-label="Cerrar"
-            className="rounded-lg p-1.5 max-md:p-3 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+            className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-muted hover:bg-mist hover:text-text-primary"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        {children}
-      </Card>
+        <div className="overflow-y-auto px-5 py-4">{children}</div>
+      </div>
     </div>
   );
 }

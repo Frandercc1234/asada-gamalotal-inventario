@@ -59,24 +59,28 @@ export default function LandingPage() {
         >
           <div className="relative grid justify-items-start lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:justify-items-center">
             <CurvasNivel className="absolute left-20 top-1/2 w-[40rem] max-w-none -translate-x-1/2 -translate-y-1/2 text-primary/30 lg:left-1/2 lg:w-[60rem]" />
-            <LogoSello tamano="xl" priority className="relative" />
+            <LogoSello
+              tamano="xl"
+              priority
+              className="entrada relative [animation-delay:210ms]"
+            />
           </div>
 
           <div className="lg:col-span-7 lg:row-start-1">
             <h1>
-              <span className="block text-xl font-medium tracking-[-0.01em] text-text-muted lg:text-2xl">
+              <span className="entrada block text-xl font-medium tracking-[-0.01em] text-text-muted lg:text-2xl">
                 Bienvenidos a la
               </span>
-              <span className="mt-1 block text-[clamp(2.75rem,1.5rem+5vw,5rem)] font-bold leading-[0.95] tracking-[-0.03em] text-text-primary">
+              <span className="entrada mt-1 block text-[clamp(2.75rem,1.5rem+5vw,5rem)] font-bold leading-[0.95] tracking-[-0.03em] text-text-primary [animation-delay:70ms]">
                 ASADA Gamalotal
               </span>
             </h1>
-            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-text-muted lg:text-xl">
+            <p className="entrada mt-6 max-w-[52ch] text-lg leading-relaxed text-text-muted [animation-delay:140ms] lg:text-xl">
               Comprometidos con el abastecimiento de agua potable para nuestra
               comunidad, brindando un servicio responsable, transparente y
               orientado al bienestar de todos nuestros abonados.
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex">
+            <div className="entrada mt-8 grid grid-cols-2 gap-3 [animation-delay:210ms] sm:flex">
               <a href="#nosotros" className={buttonClasses("primary", "lg")}>
                 Conocer más
               </a>
@@ -92,7 +96,7 @@ export default function LandingPage() {
       <section id="nosotros" className="scroll-mt-20 bg-white">
         <div className={`${CONTENEDOR} py-16 lg:py-28`}>
           <div className="grid gap-y-6 lg:grid-cols-12">
-            <h2 className={`${H2} lg:col-span-4`}>¿Quiénes somos?</h2>
+            <h2 className={`${H2} revelar lg:col-span-4`}>¿Quiénes somos?</h2>
             <p className="max-w-[60ch] text-lg leading-relaxed text-text-primary/85 lg:col-span-7 lg:col-start-6 lg:text-xl">
               La ASADA Gamalotal es una organización comunal dedicada a la
               administración, operación y mantenimiento del sistema de
@@ -104,7 +108,7 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="revelar lg:col-span-5">
               <h3 className="text-3xl font-semibold tracking-[-0.02em] text-primary-hover lg:text-4xl">
                 Misión
               </h3>
@@ -115,7 +119,7 @@ export default function LandingPage() {
                 beneficio de toda la comunidad.
               </p>
             </div>
-            <div className="lg:col-span-5 lg:col-start-7 lg:mt-20">
+            <div className="revelar lg:col-span-5 lg:col-start-7 lg:mt-20">
               <h3 className="text-3xl font-semibold tracking-[-0.02em] text-primary-hover lg:text-4xl">
                 Visión
               </h3>
@@ -133,7 +137,7 @@ export default function LandingPage() {
         <div className="bg-primary-hover py-14 text-white lg:py-20">
           <div className={CONTENEDOR}>
             <h3 className="text-base font-semibold">Nuestros valores</h3>
-            <ul className="mt-5 flex flex-wrap items-baseline gap-x-10 gap-y-2 text-[clamp(1.5rem,1rem+2.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em]">
+            <ul className="revelar mt-5 flex flex-wrap items-baseline gap-x-10 gap-y-2 text-[clamp(1.5rem,1rem+2.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em]">
               {VALORES.map((valor) => (
                 <li key={valor}>{valor}</li>
               ))}
@@ -148,7 +152,7 @@ export default function LandingPage() {
           className={`${CONTENEDOR} grid py-16 lg:grid-cols-12 lg:gap-x-12 lg:py-24`}
         >
           <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-            <h2 className={H2}>Servicios</h2>
+            <h2 className={`${H2} revelar`}>Servicios</h2>
             <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-text-muted">
               Acompañamos a la comunidad en todo lo relacionado con el
               suministro de agua potable.
@@ -181,7 +185,7 @@ export default function LandingPage() {
       >
         <CurvasNivel className="absolute -bottom-64 -right-64 w-[44rem] max-w-none text-primary/15" />
         <div className={`${CONTENEDOR} relative`}>
-          <h2 className={H2}>Consejos para el ahorro del agua</h2>
+          <h2 className={`${H2} revelar`}>Consejos para el ahorro del agua</h2>
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-text-muted">
             Pequeños hábitos que ayudan a cuidar el recurso hídrico de toda la
             comunidad.
@@ -207,7 +211,7 @@ export default function LandingPage() {
       <section id="contacto" className="scroll-mt-20 bg-white">
         <div className={`${CONTENEDOR} grid gap-10 py-16 lg:grid-cols-12 lg:py-24`}>
           <div className="lg:col-span-5">
-            <h2 className={H2}>Ubicación y contacto</h2>
+            <h2 className={`${H2} revelar`}>Ubicación y contacto</h2>
             <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-text-muted">
               Estamos en Gamalotal Centro, frente a la plaza de fútbol.
               Escríbanos o visítenos para cualquier gestión.
@@ -248,7 +252,7 @@ export default function LandingPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-border bg-mist">
+            <div className="revelar overflow-hidden rounded-xl border border-border bg-mist">
               <iframe
                 title="Ubicación de la ASADA Gamalotal en el mapa"
                 src="https://maps.google.com/maps?q=10.0605965,-85.5061394&z=17&output=embed"

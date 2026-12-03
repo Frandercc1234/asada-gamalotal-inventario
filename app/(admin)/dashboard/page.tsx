@@ -3,16 +3,13 @@ import {
   AlertTriangle,
   ArrowDownLeft,
   ArrowUpRight,
-  ArrowLeftRight,
   CheckCircle2,
   ClipboardList,
-  Package,
-  Wallet,
-  type LucideIcon,
 } from "lucide-react";
 import { createClient, getPerfilActual } from "@/lib/supabase/server";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, Badge } from "@/components/ui/card";
+import { NivelStock } from "@/components/admin/nivel-stock";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   MovimientosChart,
@@ -88,225 +85,210 @@ export default async function DashboardPage() {
     dateStyle: "full",
     timeZone: "America/Costa_Rica",
   }).format(new Date());
+  const fechaHoy = hoy.charAt(0).toUpperCase() + hoy.slice(1);
 
   // Si el perfil no tiene nombre, nombre guarda el correo: no sirve de saludo.
   const primerNombre = perfil?.nombre.includes("@")
     ? ""
     : perfil?.nombre.split(" ")[0] || "";
 
+  const hayAlertas = totalAlertas > 0;
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-5 lg:space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
+          <h1 className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-text-primary sm:text-[1.75rem]">
             {primerNombre ? `Hola, ${primerNombre}` : "Dashboard"}
           </h1>
-          <p className="mt-1 text-sm capitalize text-text-secondary">{hoy}</p>
+          <p className="mt-1 text-sm text-text-muted">{fechaHoy}</p>
         </div>
-        <Link href="/movimientos" className={buttonClasses("primary", "md")}>
+        <Link
+          href="/movimientos"
+          className={cn(buttonClasses("primary", "md"), "max-sm:w-full")}
+        >
           Registrar movimiento
         </Link>
       </div>
 
+      {hayAlertas ? (
+        <section
+          aria-labelledby="alertas-titulo"
+          className="overflow-hidden rounded-xl border border-danger/25 bg-white"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-danger-bg/60 px-4 py-3 sm:px-5">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-danger" />
+            <h2
+              id="alertas-titulo"
+              className="text-base font-semibold text-text-primary"
+            >
+              Bajo mínimo
+            </h2>
+            <Badge tone="red">{totalAlertas}</Badge>
+            <Link
+              href="/productos"
+              className="ml-auto inline-flex min-h-11 items-center text-sm font-medium text-primary-hover hover:underline"
+            >
+              Ver productos
+            </Link>
+            <p className="w-full text-sm text-text-muted">
+              Hay productos con stock en o por debajo del mínimo. Registrá una
+              entrada cuando llegue el pedido.
+            </p>
+          </div>
+          <ul className="grid gap-px bg-border sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+            {(alertas ?? []).slice(0, 6).map((a) => (
+              <li
+                key={a.id}
+                className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 bg-white px-4 py-3 sm:px-5"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-text-primary">
+                    {a.nombre}
+                  </p>
+                  <p className="font-mono text-xs text-text-muted">
+                    {a.codigo}
+                  </p>
+                </div>
+                <Badge tone={a.stock_actual === 0 ? "red" : "amber"}>
+                  {a.stock_actual === 0 ? "Agotado" : "Bajo"}
+                </Badge>
+                <div className="col-span-2 flex items-center gap-3">
+                  <NivelStock actual={a.stock_actual} minimo={a.stock_minimo} />
+                  <span className="shrink-0 text-xs tabular-nums text-text-muted">
+                    {a.stock_actual} / mín. {a.stock_minimo}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <p className="flex items-center gap-2 rounded-xl border border-success/20 bg-success-bg px-4 py-3 text-sm font-medium text-success">
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          Todo el stock está por encima del mínimo.
+        </p>
+      )}
+
       <Card className="grid grid-cols-2 gap-px overflow-hidden bg-border p-0 lg:grid-cols-4">
         <Stat
-          icon={Package}
           label="Productos activos"
           valor={totalProductos.toString()}
           contexto="Catálogo vigente"
         />
         <Stat
-          icon={Wallet}
           label="Valor del inventario"
           valor={formatColones(valorInventario)}
           contexto="Stock × precio"
         />
         <Stat
-          icon={AlertTriangle}
           label="Alertas de stock"
           valor={totalAlertas.toString()}
-          contexto={totalAlertas > 0 ? "Requieren atención" : "Todo en orden"}
-          alerta={totalAlertas > 0}
+          contexto={hayAlertas ? "Requieren atención" : "Todo en orden"}
+          alerta={hayAlertas}
         />
         <Stat
-          icon={ArrowLeftRight}
-          label={`Movimientos (${DIAS_PERIODO} días)`}
+          label="Movimientos (30 días)"
           valor={(totalEntradas + totalSalidas).toString()}
           contexto={`${totalEntradas} entradas · ${totalSalidas} salidas`}
         />
       </Card>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold tracking-tight text-text-primary">
+      <div className="grid gap-5 lg:grid-cols-5 lg:items-start lg:gap-6">
+        <Card className="overflow-hidden p-0 lg:col-span-2">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-5">
+            <h2 className="text-base font-semibold text-text-primary">
+              Actividad reciente
+            </h2>
+            <Link
+              href="/movimientos"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-primary-hover hover:underline"
+            >
+              Ver todo
+            </Link>
+          </div>
+          {(recientes ?? []).length === 0 ? (
+            <EmptyState
+              icon={ClipboardList}
+              title="Sin movimientos todavía"
+              description="Los últimos movimientos van a aparecer acá."
+            />
+          ) : (
+            <ul className="divide-y divide-border">
+              {(recientes ?? []).map((m) => {
+                const esEntrada = m.tipo === "entrada";
+                return (
+                  <li key={m.id} className="flex items-start gap-3 px-4 py-3 sm:px-5">
+                    {esEntrada ? (
+                      <ArrowDownLeft
+                        aria-hidden="true"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      />
+                    ) : (
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-warning-ink"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex justify-between gap-3">
+                        <p className="truncate text-sm font-medium text-text-primary">
+                          {m.productos?.nombre ?? "—"}
+                        </p>
+                        <p className="shrink-0 text-sm font-semibold tabular-nums text-text-primary">
+                          {m.cantidad} {m.productos?.unidad ?? ""}
+                        </p>
+                      </div>
+                      <div className="flex justify-between gap-3 text-xs text-text-muted">
+                        <p className="truncate">
+                          {esEntrada ? "Entrada" : "Salida"} ·{" "}
+                          {m.profiles?.nombre ?? "—"}
+                        </p>
+                        <p className="shrink-0">{formatFecha(m.created_at)}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Card>
+
+        <Card className="overflow-hidden p-0 lg:order-first lg:col-span-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
+            <h2 className="text-base font-semibold text-text-primary">
               Movimientos por día
             </h2>
             <ChartLegend />
           </div>
-          <MovimientosChart data={dataChart} />
-        </Card>
-
-        <Card
-          className={cn(
-            "overflow-hidden p-0",
-            totalAlertas > 0 && "border-warning/40",
-          )}
-        >
-          <div className="flex items-center justify-between border-b border-border px-5 py-4">
-            <h2 className="font-semibold tracking-tight text-text-primary">
-              Bajo mínimo
-            </h2>
-            {totalAlertas > 0 && <Badge tone="red">{totalAlertas}</Badge>}
+          <div className="px-4 py-4 sm:px-5">
+            <MovimientosChart data={dataChart} />
           </div>
-          {totalAlertas === 0 ? (
-            <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
-              <CheckCircle2
-                className="h-8 w-8 text-success"
-                strokeWidth={1.5}
-              />
-              <p className="text-sm text-text-secondary">
-                Todo el stock está por encima del mínimo.
-              </p>
-            </div>
-          ) : (
-            <>
-              <ul className="divide-y divide-border">
-                {(alertas ?? []).slice(0, 6).map((a) => (
-                  <li
-                    key={a.id}
-                    className="flex items-center justify-between gap-3 px-5 py-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-text-primary">
-                        {a.nombre}
-                      </p>
-                      <p className="font-mono text-xs text-text-secondary">
-                        {a.codigo}
-                      </p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <Badge tone={a.stock_actual === 0 ? "red" : "amber"}>
-                        {a.stock_actual === 0 ? "Agotado" : "Bajo"}
-                      </Badge>
-                      <p className="mt-1 text-xs tabular-nums text-text-secondary">
-                        {a.stock_actual} / mín. {a.stock_minimo}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-t border-border px-5 py-3">
-                <Link
-                  href="/productos"
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  Ver productos
-                </Link>
-              </div>
-            </>
-          )}
         </Card>
       </div>
-
-      <Card className="overflow-hidden p-0">
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="font-semibold tracking-tight text-text-primary">
-            Actividad reciente
-          </h2>
-          <Link
-            href="/movimientos"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            Ver todo
-          </Link>
-        </div>
-        {(recientes ?? []).length === 0 ? (
-          <EmptyState
-            icon={ClipboardList}
-            title="Sin movimientos todavía"
-            description="Los últimos movimientos van a aparecer acá."
-          />
-        ) : (
-          <ul className="divide-y divide-border">
-            {(recientes ?? []).map((m) => {
-              const esEntrada = m.tipo === "entrada";
-              return (
-                <li
-                  key={m.id}
-                  className="flex items-center gap-3 px-5 py-3"
-                >
-                  <span
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-                      esEntrada ? "bg-primary/10" : "bg-warning-bg",
-                    )}
-                    aria-hidden="true"
-                  >
-                    {esEntrada ? (
-                      <ArrowDownLeft className="h-4 w-4 text-primary" />
-                    ) : (
-                      <ArrowUpRight className="h-4 w-4 text-warning" />
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm text-text-primary">
-                      <span className="font-medium">
-                        {esEntrada ? "Entrada" : "Salida"}
-                      </span>{" "}
-                      de {m.cantidad} {m.productos?.unidad ?? ""} ·{" "}
-                      {m.productos?.nombre ?? "—"}
-                    </p>
-                    <p className="text-xs text-text-secondary">
-                      {m.profiles?.nombre ?? "—"} · {formatFecha(m.created_at)}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Card>
-
-      {totalAlertas > 0 && (
-        <p className="flex items-center gap-2 text-xs text-text-secondary">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-warning" />
-          Hay productos con stock en o por debajo del mínimo. Registrá una
-          entrada cuando llegue el pedido.
-        </p>
-      )}
     </div>
   );
 }
 
 function Stat({
-  icon: Icon,
   label,
   valor,
   contexto,
   alerta,
 }: {
-  icon: LucideIcon;
   label: string;
   valor: string;
   contexto: string;
   alerta?: boolean;
 }) {
   return (
-    <div className="bg-white p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium text-text-secondary">{label}</p>
-        <Icon
-          className={cn(
-            "h-4 w-4 shrink-0",
-            alerta ? "text-danger" : "text-text-secondary/70",
-          )}
-          strokeWidth={2}
-        />
-      </div>
+    <div className="flex flex-col bg-white px-4 py-3.5 sm:px-5 sm:py-4">
+      <p className="text-xs font-medium text-text-muted max-sm:min-h-8">
+        {label}
+      </p>
       <p
         className={cn(
-          "mt-2 text-2xl font-semibold tracking-tight tabular-nums",
+          "mt-1 text-2xl font-semibold tracking-[-0.02em] tabular-nums",
           alerta ? "text-danger" : "text-text-primary",
         )}
       >
@@ -315,7 +297,7 @@ function Stat({
       <p
         className={cn(
           "mt-1 flex items-center gap-1 text-xs",
-          alerta ? "text-danger" : "text-text-secondary",
+          alerta ? "text-danger" : "text-text-muted",
         )}
       >
         {alerta && <AlertTriangle className="h-3.5 w-3.5 shrink-0" />}

@@ -32,12 +32,11 @@ export function MovimientosChart({ data }: { data: PuntoMovimiento[] }) {
   }
 
   return (
-    <ResponsiveContainer width="100%" height={260}>
+    <ResponsiveContainer width="100%" height={220}>
       <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -20 }} barGap={2}>
         <CartesianGrid
           vertical={false}
           stroke="var(--color-border)"
-          strokeDasharray="3 3"
         />
         <XAxis
           dataKey="fecha"
@@ -68,15 +67,15 @@ export function MovimientosChart({ data }: { data: PuntoMovimiento[] }) {
           dataKey="entradas"
           name="Entradas"
           fill={COLOR_ENTRADAS}
-          radius={[3, 3, 0, 0]}
-          maxBarSize={14}
+          radius={[2, 2, 0, 0]}
+          maxBarSize={12}
         />
         <Bar
           dataKey="salidas"
           name="Salidas"
           fill={COLOR_SALIDAS}
-          radius={[3, 3, 0, 0]}
-          maxBarSize={14}
+          radius={[2, 2, 0, 0]}
+          maxBarSize={12}
         />
       </BarChart>
     </ResponsiveContainer>

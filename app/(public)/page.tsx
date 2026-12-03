@@ -134,12 +134,19 @@ export default function LandingPage() {
         </div>
 
         {/* Valores */}
-        <div className="bg-primary-hover py-14 text-white lg:py-20">
-          <div className={CONTENEDOR}>
-            <h3 className="text-base font-semibold">Nuestros valores</h3>
-            <ul className="revelar mt-5 flex flex-wrap items-baseline gap-x-10 gap-y-2 text-[clamp(1.5rem,1rem+2.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em]">
+        <div className="bg-primary-hover py-16 text-white lg:py-24">
+          <div className={`${CONTENEDOR} grid gap-10 lg:grid-cols-12 lg:gap-x-12`}>
+            <h3 className="revelar text-[clamp(2.25rem,1.5rem+3.4vw,4rem)] font-bold leading-[1] tracking-[-0.03em] lg:col-span-4">
+              Nuestros valores
+            </h3>
+            <ul className="revelar grid border-t border-white/30 sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
               {VALORES.map((valor) => (
-                <li key={valor}>{valor}</li>
+                <li
+                  key={valor}
+                  className="flex min-h-16 items-center border-b border-white/30 py-4 text-xl font-semibold leading-snug tracking-[-0.01em] lg:text-2xl"
+                >
+                  {valor}
+                </li>
               ))}
             </ul>
           </div>

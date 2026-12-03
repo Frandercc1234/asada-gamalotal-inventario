@@ -119,7 +119,7 @@ export default function LandingPage() {
                 beneficio de toda la comunidad.
               </p>
             </div>
-            <div className="revelar lg:col-span-5 lg:col-start-7 lg:mt-20">
+            <div className="revelar lg:col-span-5 lg:col-start-7">
               <h3 className="text-3xl font-semibold tracking-[-0.02em] text-primary-hover lg:text-4xl">
                 Visión
               </h3>

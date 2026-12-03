@@ -50,3 +50,7 @@ next-env.d.ts
 /AGENTS.md
 /skills-lock.json
 /docs/superpowers/
+
+# capturas locales de verificacion visual (el panel muestra datos reales)
+/capturas/
+/.playwright-mcp/

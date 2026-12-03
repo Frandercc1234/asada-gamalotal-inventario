@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
+import { LogoSello } from "@/components/ui/logo-sello";
 import { cn } from "@/lib/utils";
 
 const SECCIONES = [
@@ -18,35 +18,28 @@ export function SiteHeader() {
   const [abierto, setAbierto] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-white">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary"
+          className="flex items-center gap-3 font-semibold tracking-tight text-text-primary"
           onClick={() => setAbierto(false)}
         >
-          <Image
-            src="/images/logo-asada.png"
-            alt="Logo de la ASADA Gamalotal"
-            width={40}
-            height={40}
-            className="h-9 w-9 object-contain"
-            priority
-          />
+          <LogoSello tamano="sm" priority />
           <span className="leading-tight">
             ASADA Gamalotal
-            <span className="block text-xs font-normal text-text-secondary">
+            <span className="block text-xs font-normal text-text-muted">
               Acueducto rural
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-text-secondary md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-text-muted md:flex">
           {SECCIONES.map((s) => (
             <a
               key={s.href}
               href={s.href}
-              className="transition-colors hover:text-text-primary"
+              className="hover:text-text-primary"
             >
               {s.label}
             </a>
@@ -56,14 +49,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/login"
-            className={cn(buttonClasses("primary", "sm"), "hidden sm:inline-flex")}
+            className={cn(buttonClasses("secondary", "sm"), "hidden sm:inline-flex")}
           >
             Panel administrativo
           </Link>
           <button
             type="button"
             onClick={() => setAbierto((v) => !v)}
-            className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-muted hover:bg-mist md:hidden"
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={abierto}
           >
@@ -74,13 +67,13 @@ export function SiteHeader() {
 
       {abierto && (
         <div className="border-t border-border bg-white md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
+          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-2 sm:px-8">
             {SECCIONES.map((s) => (
               <a
                 key={s.href}
                 href={s.href}
                 onClick={() => setAbierto(false)}
-                className="rounded-lg px-2 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+                className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-text-muted hover:bg-mist hover:text-text-primary"
               >
                 {s.label}
               </a>
@@ -88,7 +81,7 @@ export function SiteHeader() {
             <Link
               href="/login"
               onClick={() => setAbierto(false)}
-              className={cn(buttonClasses("primary", "md"), "mt-2 w-full")}
+              className={cn(buttonClasses("secondary", "md"), "my-2 w-full")}
             >
               Panel administrativo
             </Link>
